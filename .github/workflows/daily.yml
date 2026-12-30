@@ -19,7 +19,8 @@ jobs:
           git config user.email 94511+daveed@users.noreply.github.com
           day=$(TZ=America/Los_Angeles date +%F)
           # Skip if today already has commits (re-runs, manual triggers).
-          if grep -q "^$day" streak.txt; then echo "already done"; exit 0; fi
+          last=$(TZ=America/Los_Angeles git log -1 --format=%ad --date=format-local:%F)
+          if [ "$last" = "$day" ]; then echo "already done"; exit 0; fi
           for i in $(seq 1 42); do
             echo "$day #$i" > streak.txt
             stamp="$day 12:$(printf %02d $((i - 1))):00 -0800"
